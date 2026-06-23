@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
+import {useNavigate} from "react-router-dom";
+
 
 // ── CDN-based file parsers ───────────────────────────────────────────────────
 const injectScript = (src) =>
@@ -1786,7 +1788,7 @@ export default function ResumeScreeningApp() {
   const [roles, setRoles] = useState([]);
   const [toast, setToast] = useState("");
   const [toastType, setToastType] = useState("success");
-
+   const navigate = useNavigate();
   const showToast = (msg, type = "success") => {
     setToast(msg);
     setToastType(type);
@@ -1824,14 +1826,14 @@ export default function ResumeScreeningApp() {
             >
               <div style={{
                 width: 40, height: 40, borderRadius: 12,
-                background: "linear-gradient(135deg, #C9A84C, #A68A30)",
+                
                 display: "flex", alignItems: "center", justifyContent: "center",
                 boxShadow: "0 4px 12px rgba(201, 168, 76, 0.3)",
               }}>
-                <span style={{ color: "#FFFFFF", fontSize: 20 }}>📋</span>
+                <span style={{ color: "#FFFFFF", fontSize: 20 }}> <img src="./logo.jpg" alt="TalentScout Logo" style={{ width: 24, height: 24 ,scale: 2 }} /> </span>
               </div>
               <span style={{ fontWeight: 700, fontSize: 18, color: "#5C4033", letterSpacing: "-0.3px" }}>
-                ResumeScreen
+                TalentScout
               </span>
             </div>
 
@@ -1857,6 +1859,13 @@ export default function ResumeScreeningApp() {
                 borderBottom: activeTab === "analyze" ? "3px solid #C9A84C" : "3px solid transparent",
                 transition: "all 0.3s ease", height: "100%", display: "flex", alignItems: "center", gap: 8,
               }}>🔍 Analyze Resume</button>
+              <button onClick={() => navigate("/bulkscreen")} style={{
+                padding: "0 24px", border: "none", background: "transparent", cursor: "pointer",
+                fontSize: 14, fontWeight: activeTab === "bulkscreen" ? 700 : 500,
+                color: activeTab === "bulkscreen" ? "#C9A84C" : "#8B7355",
+                borderBottom: activeTab === "bulkscreen" ? "3px solid #C9A84C" : "3px solid transparent",
+                transition: "all 0.3s ease", height: "100%", display: "flex", alignItems: "center", gap: 8,
+              }}>🔍 Bulk Resume Screening</button>
             </div>
           </div>
         </div>
